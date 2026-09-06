@@ -1,0 +1,45 @@
+{
+  "users": [
+    {
+      "id": "user_98151758870a",
+      "name": "Nitin Gupta",
+      "email": "niting5645@gmail.com",
+      "password": "b9f76d0a67e2f327c61a5f1d27f40335b8435b5bfd041b17d4341ab38cc33800",
+      "organization": "startup",
+      "role": "startup",
+      "createdAt": "2026-09-06T18:46:28.018Z"
+    }
+  ],
+  "solutions": [
+    {
+      "id": "solution_10b36363869f",
+      "userId": "user_98151758870a",
+      "name": "ai waste",
+      "category": "Waste Management",
+      "description": "you can do anything",
+      "status": "Submitted",
+      "createdAt": "2026-09-06T18:47:18.101Z"
+    },
+    {
+      "id": "solution_79abedd5bef2",
+      "userId": "user_98151758870a",
+      "name": "aiiii",
+      "category": "Waste Management",
+      "description": "hehdirhr",
+      "status": "Submitted",
+      "createdAt": "2026-09-06T18:53:39.439Z"
+    }
+  ],
+  "requirements": [],
+  "matches": [],
+  "pilots": [],
+  "evaluations": [],
+  "procurements": [],
+  "sessions": [
+    {
+      "userId": "user_98151758870a",
+      "token": "8c5c5eee3238d8d7434cd879f2444b1e05930a297c497cc9cd08561d66d467c5",
+      "createdAt": "2026-09-06T18:53:26.009Z"
+    }
+  ]
+}
