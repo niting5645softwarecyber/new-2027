@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProcureX — Smart Public Procurement • LIVE DEMO</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f5f8ff;color:#0f172a;overflow-x:hidden}
+:root{--blue:#2563eb;--cyan:#06b6d4;--dark:#071126;--muted:#64748b}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-bottom:1px solid #e5eaf4}
+.nav{max-width:1200px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:white;font-size:22px;background:linear-gradient(135deg,#2563eb,#06b6d4);box-shadow:0 12px 28px #2563eb55;animation:float 4s ease-in-out infinite}
+.brand b{font-size:20px;color:#12306d}.brand small{display:block;font-size:9px;color:#64748b;letter-spacing:1px}
+.links{display:flex;gap:24px}.links button,.mobile button{border:0;background:none;color:#475569;font-weight:600;cursor:pointer}.links button:hover{color:var(--blue)}
+.actions{display:flex;gap:9px}.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:800;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-2px)}.outline{background:white;color:#1d4ed8;border:1px solid #d9e2f3}.primary{background:#2563eb;color:#fff;box-shadow:0 10px 25px #2563eb35}.mobile{display:none}
+.hero{position:relative;min-height:650px;padding:90px 22px;overflow:hidden;background:radial-gradient(circle at 80% 20%,#164e63 0,#0b1b3b 38%,#050b19 100%);color:white}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,#000,transparent)}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.28;animation:drift 9s ease-in-out infinite}.orb.one{width:280px;height:280px;background:#06b6d4;right:6%;top:9%}.orb.two{width:220px;height:220px;background:#2563eb;left:-70px;bottom:8%;animation-delay:2s}
+.heroInner{position:relative;max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.badge{display:inline-flex;padding:9px 14px;border:1px solid #67e8f955;background:#ffffff12;border-radius:999px;color:#a5f3fc;font-size:13px;font-weight:800}
+h1{font-size:clamp(40px,5vw,68px);line-height:1.03;margin:20px 0}.hero p{font-size:18px;line-height:1.75;color:#cbd5e1}.hero .accent{color:#67e8f9}.heroBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.heroBtns .light{background:#fff;color:#08245b}
+.stats{display:flex;gap:35px;margin-top:38px}.stat b{font-size:28px;display:block}.stat span{font-size:12px;color:#93c5fd}
+.scene{height:470px;position:relative;perspective:1000px;display:grid;place-items:center}.cube{width:245px;height:245px;position:relative;transform-style:preserve-3d;animation:spin 15s linear infinite}.face{position:absolute;width:245px;height:245px;border:1px solid #67e8f955;background:linear-gradient(145deg,#ffffff18,#0ea5e911);backdrop-filter:blur(8px);display:grid;place-items:center;color:#a5f3fc;font-size:55px;box-shadow:inset 0 0 40px #38bdf833}.front{transform:translateZ(122px)}.back{transform:rotateY(180deg) translateZ(122px)}.right{transform:rotateY(90deg) translateZ(122px)}.left{transform:rotateY(-90deg) translateZ(122px)}.top{transform:rotateX(90deg) translateZ(122px)}.bottom{transform:rotateX(-90deg) translateZ(122px)}
+.ring{position:absolute;width:370px;height:370px;border:1px solid #22d3ee66;border-radius:50%;animation:pulse 3s infinite}.ring.r2{width:470px;height:470px;border-color:#2563eb44;animation-delay:1s}.floatCard{position:absolute;padding:13px 16px;border:1px solid #ffffff1c;background:#ffffff12;backdrop-filter:blur(15px);border-radius:14px;box-shadow:0 20px 50px #0005;font-size:12px;animation:float 4s ease-in-out infinite}.c1{top:20px;right:0}.c2{bottom:38px;left:0;animation-delay:1s}.c3{top:48%;right:-20px;animation-delay:2s}
+section{padding:85px 22px}.container{max-width:1200px;margin:auto}.center{text-align:center}.eyebrow{display:inline-block;padding:8px 13px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:11px;font-weight:900}.title{font-size:40px;margin:17px 0 10px}.subtitle{color:#64748b;max-width:680px;margin:auto;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:45px}.card{background:#fff;border:1px solid #e3e9f5;border-radius:20px;padding:25px;transition:.35s;box-shadow:0 10px 35px #1e3a8a0b;transform-style:preserve-3d}.card:hover{transform:translateY(-9px) rotateX(2deg) rotateY(-2deg);box-shadow:0 25px 50px #1e3a8a18}.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:#dbeafe;color:#2563eb;font-size:22px}.card h3{margin:18px 0 8px}.card p{font-size:14px;color:#64748b;line-height:1.65}
+.dark{background:#071126;color:#fff}.dark .subtitle{color:#94a3b8}.aiGrid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.scoreBox{background:#fff;color:#0f172a;border-radius:25px;padding:30px;box-shadow:0 25px 70px #0005}.scoreCircle{width:170px;height:170px;border-radius:50%;margin:10px auto 25px;display:grid;place-items:center;background:conic-gradient(#06b6d4 0 91%,#dbeafe 91%);position:relative}.scoreCircle:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:white}.scoreCircle div{position:relative;z-index:1;text-align:center}.scoreCircle b{font-size:48px;display:block;color:#2563eb}.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:6px 0 15px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#06b6d4);border-radius:99px}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:45px}.step{padding:20px 10px;text-align:center;border:1px solid #ffffff18;background:#ffffff08;border-radius:17px}.step b{display:block;color:#67e8f9;margin-bottom:8px}.step span{font-size:12px;color:#cbd5e1}
+.directory{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.startup{background:white;border:1px solid #e2e8f0;padding:24px;border-radius:20px;transition:.3s}.startup:hover{transform:translateY(-6px);box-shadow:0 20px 40px #0f172a12}.score{float:right;color:#059669;font-weight:900}.tag{color:#2563eb;font-size:13px;font-weight:800}
+.trackerList{display:grid;gap:16px;margin-top:40px}.trackerItem{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px;box-shadow:0 10px 30px #1e3a8a0b}.trackerTop{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.trackerTop h3{margin:0 0 6px}.trackerMeta{color:#64748b;font-size:13px}.trackerPercent{color:#2563eb;font-size:24px;font-weight:900;white-space:nowrap}.trackerBar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:18px 0 12px}.trackerBar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#06b6d4);border-radius:99px}.trackerFoot{display:flex;justify-content:space-between;gap:12px;color:#64748b;font-size:12px}.trackerStage{color:#059669;font-weight:800}.publicNote{margin-top:20px;padding:14px 16px;border:1px solid #bae6fd;border-radius:12px;background:#f0f9ff;color:#075985;font-size:13px}
+.cta{margin-top:20px;border-radius:28px;padding:55px;text-align:center;color:white;background:linear-gradient(120deg,#1d4ed8,#0891b2);box-shadow:0 25px 70px #2563eb30}.cta p{color:#dbeafe}
+footer{background:#050b19;color:white;padding:55px 22px}.foot{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}.foot p,.foot li{color:#94a3b8;font-size:13px;line-height:1.8}.foot ul{list-style:none;padding:0}
+.modal{position:fixed;inset:0;background:#020617aa;backdrop-filter:blur(10px);display:grid;place-items:center;z-index:100;padding:20px}.modalBox{background:white;border-radius:25px;padding:32px;max-width:430px;width:100%;position:relative}.close{position:absolute;right:18px;top:18px;border:0;background:#eef2f7;border-radius:50%;width:35px;height:35px;cursor:pointer}.role{width:100%;margin-top:12px;padding:17px;border:1px solid #dbe3ef;background:white;border-radius:15px;text-align:left;font-weight:800;cursor:pointer}.role:hover{border-color:#2563eb;background:#eff6ff}
+#bot{position:fixed;right:25px;bottom:25px;z-index:90;width:58px;height:58px;border:0;border-radius:50%;background:#2563eb;color:white;font-size:23px;box-shadow:0 15px 35px #2563eb55;cursor:pointer}.chat{position:fixed;right:25px;bottom:95px;width:340px;background:white;border-radius:20px;box-shadow:0 25px 70px #0003;z-index:90;overflow:hidden}.chatHead{background:#2563eb;color:white;padding:17px;font-weight:800}.msgs{height:260px;padding:15px;overflow:auto}.msg{padding:10px 12px;border-radius:12px;background:#f1f5f9;margin-bottom:8px;font-size:13px}.msg.user{background:#2563eb;color:white;margin-left:40px}.chatInput{display:flex;border-top:1px solid #e2e8f0;padding:10px}.chatInput input{flex:1;border:0;outline:0}.chatInput button{border:0;background:#2563eb;color:white;border-radius:9px;padding:8px 12px}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes drift{50%{transform:translate(25px,20px) scale(1.08)}}@keyframes pulse{50%{transform:scale(1.08);opacity:.5}}
+@media(max-width:900px){.links,.actions{display:none}.mobile{display:block}.heroInner,.aiGrid{grid-template-columns:1fr}.scene{height:390px}.cards{grid-template-columns:repeat(2,1fr)}.directory{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards,.directory{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.title{font-size:31px}.hero{padding-top:55px}.stats{gap:18px}.scene{transform:scale(.78);margin:-35px 0}.chat{right:12px;left:12px;width:auto}.foot{grid-template-columns:1fr}.cta{padding:35px 20px}}
+
+/* CINEMATIC MODE */
+body{background:#030712}
+body:before{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.045;background-image:radial-gradient(#fff .7px,transparent .8px);background-size:5px 5px;mix-blend-mode:screen}
+#cinematicIntro{position:fixed;inset:0;z-index:9998;background:#02040b;display:grid;place-items:center;color:#fff;overflow:hidden;transition:opacity 1.1s ease,visibility 1.1s ease}
+#cinematicIntro.hide{opacity:0;visibility:hidden}
+.introGrid{position:absolute;inset:0;background:linear-gradient(#38bdf811 1px,transparent 1px),linear-gradient(90deg,#38bdf811 1px,transparent 1px);background-size:55px 55px;transform:perspective(500px) rotateX(62deg) scale(1.6) translateY(22%);animation:gridMove 8s linear infinite}
+.introCore{position:relative;text-align:center;z-index:2}.introCore .miniLogo{width:82px;height:82px;margin:0 auto;border-radius:24px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,#2563eb,#06b6d4);box-shadow:0 0 80px #06b6d477;animation:corePulse 2s ease-in-out infinite}
+.introCore h2{font-size:clamp(30px,6vw,68px);letter-spacing:-2px;margin:24px 0 8px}.introCore p{color:#94a3b8;letter-spacing:4px;font-size:11px}.loaderLine{width:240px;height:2px;background:#ffffff15;margin:28px auto;overflow:hidden}.loaderLine i{display:block;width:40%;height:100%;background:linear-gradient(90deg,transparent,#22d3ee,#2563eb,transparent);animation:load 1.4s ease-in-out infinite}
+.hero{background:radial-gradient(circle at 72% 42%,#123f59 0,#07152d 30%,#020617 72%);min-height:760px}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#000b 100%);pointer-events:none;z-index:1}.hero .heroInner{z-index:3}.hero .heroInner>div{animation:heroIn 1.2s cubic-bezier(.16,1,.3,1) both}.hero h1{font-weight:900;letter-spacing:-2px;text-shadow:0 10px 50px #000}.hero .accent{color:#67e8f9;text-shadow:0 0 28px #22d3ee88}.grid{opacity:.5;animation:gridDrift 12s linear infinite}.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:95px 95px;opacity:.22;animation:stars 18s linear infinite;z-index:0}.scanline{position:absolute;left:0;right:0;top:-10%;height:2px;background:linear-gradient(90deg,transparent,#67e8f9,transparent);box-shadow:0 0 20px #22d3ee;opacity:.55;animation:scan 7s linear infinite;z-index:2}.heroVignette{position:absolute;inset:0;box-shadow:inset 0 0 180px 40px #000c;z-index:2;pointer-events:none}
+.scene{height:560px;perspective:1200px;transform-style:preserve-3d;transition:transform .2s ease-out}.scene:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#06b6d4;filter:blur(80px);opacity:.16;animation:glowBreath 4s ease-in-out infinite}.scene .cube{filter:drop-shadow(0 0 35px #22d3ee55);animation:cinematicSpin 22s linear infinite}.scene .ring{box-shadow:0 0 35px #22d3ee22}.scene .floatCard{box-shadow:0 20px 70px #0009,0 0 25px #22d3ee18}
+.holoLabel{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);padding:8px 15px;border:1px solid #67e8f944;background:#02061799;backdrop-filter:blur(10px);border-radius:999px;font-size:10px;letter-spacing:2px;color:#a5f3fc;white-space:nowrap}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:none}
+.card,.startup,.scoreBox,.cta{position:relative;overflow:hidden}.card:after,.startup:after,.scoreBox:after,.cta:after{content:"";position:absolute;inset:-1px;background:linear-gradient(120deg,transparent 20%,#fff 50%,transparent 80%);transform:translateX(-130%);transition:transform .9s ease;opacity:.13;pointer-events:none}.card:hover:after,.startup:hover:after,.scoreBox:hover:after,.cta:hover:after{transform:translateX(130%)}
+@keyframes gridDrift{to{background-position:45px 45px}}
+@keyframes gridMove{to{transform:perspective(500px) rotateX(62deg) scale(1.6) translateY(0)}}
+@keyframes corePulse{50%{transform:scale(1.06);box-shadow:0 0 110px #06b6d488}}
+@keyframes load{50%{transform:translateX(160%)}}
+@keyframes stars{to{background-position:95px 190px}}
+@keyframes scan{to{top:110%}}
+@keyframes heroIn{from{opacity:0;transform:translateY(45px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cinematicSpin{to{transform:rotateX(360deg) rotateY(720deg) rotateZ(12deg)}}
+@keyframes glowBreath{50%{transform:scale(1.2);opacity:.23}}
+@media(max-width:900px){.hero{min-height:900px}.scene{height:460px}}
+
+/* Responsive presentation polish */
+.heroInner>div{min-width:0}
+.hero h1{max-width:680px;text-wrap:balance}
+#demoDataPanel{max-height:calc(100vh - 105px);overflow:auto}
+@media(max-width:900px){
+  .heroInner{gap:28px}
+  .hero h1{font-size:clamp(38px,7.4vw,56px)}
+  #demoDataPanel{right:14px;bottom:14px;width:245px;transform:scale(.88);transform-origin:bottom right}
+}
+@media(max-width:600px){
+  .hero{min-height:820px;padding-left:18px;padding-right:18px}
+  .heroInner{gap:12px}
+  .hero h1{font-size:clamp(36px,11vw,50px);line-height:1.05}
+  .hero p{font-size:16px}
+  .heroBtns .btn{width:100%}
+  .stats{justify-content:space-between;gap:10px}
+  .stat b{font-size:24px}
+  #demoDataPanel{right:10px;bottom:10px;width:min(255px,calc(100vw - 20px));transform:none}
+}
+
+</style>
+</head>
+<body>
+<div id="cinematicIntro"><div class="introGrid"></div><div class="introCore"><div class="miniLogo">✦</div><h2>PROCUREX <span style="color:#67e8f9">AI</span></h2><p>SMART PUBLIC PROCUREMENT • INITIALIZING</p><div class="loaderLine"><i></i></div></div></div>
+
+<nav><div class="nav">
+<div class="brand" onclick="go('home')"><div class="logo">✦</div><div><b>ProcureX <span style="color:#2563eb">AI</span></b><small>GOVERNMENT × STARTUP</small></div></div>
+<div class="links"><button onclick="go('home')">Home</button><button onclick="go('how')">How It Works</button><button onclick="go('startups')">Startups</button><button onclick="go('tracker')">Progress Tracker</button><button onclick="go('government')">Government</button><button onclick="go('ai')">AI Evaluation</button><button onclick="go('about')">About</button></div>
+<div class="actions"><button class="btn outline" onclick="toggleLang()">🌐 <span id="langBtn">हिंदी</span></button><button class="btn outline" onclick="openModal('login')">Login</button><button class="btn primary" onclick="openModal('register')">Register</button></div>
+<div class="mobile"><button onclick="toggleMenu()">☰</button></div></div><div id="mobileMenu" style="display:none;padding:18px 25px;background:white"><div class="mobile" style="display:grid;gap:15px"><button onclick="go('home')">Home</button><button onclick="go('how')">How It Works</button><button onclick="go('startups')">Startups</button><button onclick="go('tracker')">Progress Tracker</button><button onclick="go('government')">Government</button><button onclick="go('ai')">AI Evaluation</button><button onclick="go('about')">About</button></div></div></nav>
+
+<main id="app"></main>
+
+<div id="modal" style="display:none"></div>
+<button id="bot" onclick="toggleChat()">🤖</button><div id="chat" class="chat" style="display:none"><div class="chatHead">ProcureX Assistant</div><div id="msgs" class="msgs"><div class="msg">Hello! Ask me about startup evaluation, procurement or pilot projects.</div></div><div class="chatInput"><input id="chatText" placeholder="Ask ProcureX..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">➜</button></div></div>
+
+<script>
+const startups=[
+["AquaSense AI","WaterTech + IoT",91,95,88,"AI-powered rural water quality monitoring."],
+["KrishiVision","AgriTech + AI",89,92,90,"AI crop disease detection for farmers."],
+["MediTrack","HealthTech",86,89,84,"Smart healthcare monitoring platform."],
+["GreenGrid","CleanTech",88,86,92,"AI-assisted energy optimization."],
+["SafeCity AI","Smart City + AI",93,96,94,"AI-based urban safety and monitoring."]
+];
+let lang="English",page="home",menu=false;
+function go(p){page=p;document.getElementById("mobileMenu").style.display="none";render();window.scrollTo({top:0,behavior:"smooth"})}
+function toggleMenu(){menu=!menu;document.getElementById("mobileMenu").style.display=menu?"block":"none"}
+function toggleLang(){lang=lang==="English"?"Hindi":"English";document.getElementById("langBtn").textContent=lang==="English"?"हिंदी":"English";render()}
+function openModal(type){document.getElementById("modal").style.display="block";document.getElementById("modal").innerHTML=`<div class="modal"><div class="modalBox"><button class="close" onclick="closeModal()">×</button><div class="center"><div class="logo" style="margin:auto">✦</div><h2>${type==="login"?"Welcome to ProcureX":"Create ProcureX Account"}</h2><p style="color:#64748b">${type==="login"?"Select your account type":"Choose how you want to participate"}</p></div><button class="role" onclick="closeModal();go('startupdash')">💡 &nbsp; ${type==="login"?"Login as Startup":"Register as Startup"}</button><button class="role" onclick="closeModal();go('government')">🏛️ &nbsp; ${type==="login"?"Login as Government":"Register Government Department"}</button></div></div>`}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function toggleChat(){let x=document.getElementById("chat");x.style.display=x.style.display==="none"?"block":"none"}
+function sendChat(){let i=document.getElementById("chatText"),v=i.value.trim();if(!v)return;let m=document.getElementById("msgs");m.innerHTML+=`<div class="msg user">${v}</div><div class="msg">I recommend AI classification to identify relevant departments, evaluate innovation readiness and shortlist matching startups. Try AI Evaluation for a demo score.</div>`;i.value="";m.scrollTop=m.scrollHeight}
+function home(){let hi=lang==="Hindi";return `<section class="hero" id="home"><div class="stars"></div><div class="scanline"></div><div class="heroVignette"></div><div class="grid"></div><div class="orb one"></div><div class="orb two"></div><div class="heroInner"><div><span class="badge">✦ AI-Powered Public Procurement</span><h1>${hi?"सरकार को भारत के नए इनोवेटर्स से जोड़ना":"Connecting Government with India's Next Generation of Innovators"}</h1><p class="accent"><b>${hi?"पहचानें। पायलट करें। खरीदें। विस्तार करें।":"Identify. Pilot. Procure. Scale."}</b></p><p>${hi?"ProcureX स्टार्टअप और सरकारी विभागों के बीच एक पारदर्शी डिजिटल प्लेटफॉर्म बनाता है।":"ProcureX creates a transparent digital bridge between innovative startups and government departments."}</p><div class="heroBtns"><button class="btn light" onclick="openModal('register')">Register Your Startup →</button><button class="btn" style="background:#ffffff15;color:white;border:1px solid #ffffff44" onclick="go('ai')">🤖 Try AI Evaluation</button></div><div class="stats"><div class="stat"><b>500+</b><span>Startups</span></div><div class="stat"><b>120+</b><span>Departments</span></div><div class="stat"><b>85%</b><span>Match Accuracy</span></div></div></div><div class="scene" id="heroScene"><div class="ring"></div><div class="ring r2"></div><div class="cube"><div class="face front">✦</div><div class="face back">🤖</div><div class="face right">🏛️</div><div class="face left">💡</div><div class="face top">⚡</div><div class="face bottom">✓</div></div><div class="floatCard c1">🟢 AI ENGINE <b>LIVE</b></div><div class="floatCard c2">🎯 Government Match <b>92%</b></div><div class="floatCard c3">✓ Pilot → Procure → Scale</div><div class="holoLabel">AI • GOVERNMENT • STARTUP • IMPACT</div></div></div></section>
+<section class="reveal"><div class="container center"><span class="eyebrow">OUR SOLUTION</span><h2 class="title">From Innovation to Government Impact</h2><p class="subtitle">One intelligent platform for the complete startup procurement lifecycle.</p><div class="cards">${feature("🔎","01","Identify","Discover eligible and innovative startups using AI-powered search.")}${feature("🤖","02","Evaluate","AI analyzes innovation, relevance, scalability and readiness.")}${feature("🎯","03","Pilot","Government departments can launch controlled pilot projects.")}${feature("📈","04","Scale","Successful pilots move towards transparent procurement and scaling.")}</div></div></section>
+<section class="dark reveal"><div class="container aiGrid"><div><span class="eyebrow">AI INNOVATION ENGINE</span><h2 class="title">Let AI find the right startup for every government problem.</h2><p class="subtitle" style="margin:0">ProcureX analyzes startup solutions and government requirements to calculate relevance, innovation, scalability, social impact and procurement readiness.</p><button class="btn primary" style="margin-top:25px" onclick="go('ai')">Try AI Evaluator →</button></div><scorecard></scorecard></div></section>
+<section class="reveal"><div class="container cta"><h2 class="title">Ready to build the future of public procurement?</h2><p>Connect innovative startups with government departments and transform ideas into real-world impact.</p><button class="btn light" onclick="openModal('login')">Enter ProcureX</button></div></section>`}
+function feature(i,n,t,p){return `<div class="card"><div class="icon">${i}</div><small style="color:#cbd5e1;font-weight:900;float:right">${n}</small><h3>${t}</h3><p>${p}</p></div>`}
+function scorecard(){return `<div class="scoreBox"><b>AI Innovation Score</b><p style="font-size:12px;color:#64748b">Sample startup evaluation</p><div class="scoreCircle"><div><b>91</b><small>/100</small></div></div><div style="color:#059669;font-weight:900">● High Potential</div>${bar("Innovation",91)}${bar("Government Relevance",95)}${bar("Scalability",88)}${bar("Social Impact",93)}</div>`}
+function bar(n,v){return `<div style="margin-top:15px;font-size:12px"><div style="display:flex;justify-content:space-between"><span>${n}</span><b>${v}%</b></div><div class="bar"><i style="width:${v}%"></i></div></div>`}
+function how(){let s=[["01","Identify","Government departments discover relevant startups."],["02","AI Evaluate","AI analyzes innovation, impact and readiness."],["03","Shortlist","Government selects high-potential solutions."],["04","Pilot","Solution is tested in a real environment."],["05","Procure","Successful solutions move to procurement."],["06","Scale","Proven innovation is deployed at scale."]];return `<section><div class="container center"><span class="eyebrow">HOW IT WORKS</span><h2 class="title">A complete innovation-to-procurement pipeline</h2><p class="subtitle">ProcureX simplifies every stage.</p><div class="flow">${s.map(x=>`<div class="card"><b style="color:#2563eb">${x[0]}</b><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div></div></section>`}
+function directory(){return `<section><div class="container"><div class="center"><span class="eyebrow">STARTUP ECOSYSTEM</span><h2 class="title">Discover Innovative Startups</h2><p class="subtitle">Government departments can discover and evaluate high-potential solutions.</p></div><input oninput="filterStartups(this.value)" id="search" placeholder="Search startups, categories or technologies..." style="width:100%;margin-top:35px;padding:15px;border:1px solid #dbe3ef;border-radius:13px;font-size:15px"><div class="directory" id="startupList">${startupCards(startups)}</div></div></section>`}
+function startupCards(a){return a.map(s=>`<div class="startup"><span class="score">${s[2]}/100</span><div class="icon">💡</div><h3>${s[0]}</h3><div class="tag">${s[1]}</div><p style="color:#64748b;line-height:1.6">${s[5]}</p>${bar("Government Relevance",s[3])}${bar("Scalability",s[4])}<button class="btn primary" style="width:100%;margin-top:8px">View Solution →</button></div>`).join("")}
+function filterStartups(q){let a=startups.filter(s=>(s[0]+" "+s[1]).toLowerCase().includes(q.toLowerCase()));document.getElementById("startupList").innerHTML=startupCards(a)}
+function tracker(){let db=window.ProcureXDemo?ProcureXDemo.get():{startups:[],pilots:[]};let items=(db.startups||[]).map(s=>{let pilot=(db.pilots||[]).find(p=>p.startup===s.name);let progress=pilot?Number(pilot.progress)||0:(s.status==="Pilot Ready"?72:s.status==="Shortlisted"?50:28);let stage=pilot?pilot.status:s.status;return {name:s.name,category:s.category,progress:Math.max(0,Math.min(100,progress)),stage}});if(!items.length)items=[{name:"No public startup updates yet",category:"Updates will appear here",progress:0,stage:"Waiting for first update"}];return `<section><div class="container"><div class="center"><span class="eyebrow">PUBLIC PROGRESS</span><h2 class="title">Startup Work Tracker</h2><p class="subtitle">See how far publicly listed startup projects have progressed after evaluation.</p></div><div class="publicNote">Read-only public view. Progress is updated when a startup moves through evaluation, shortlisting or an active pilot.</div><div class="trackerList">${items.map(x=>`<article class="trackerItem"><div class="trackerTop"><div><h3>${x.name}</h3><div class="trackerMeta">${x.category}</div></div><div class="trackerPercent">${x.progress}%</div></div><div class="trackerBar"><i style="width:${x.progress}%"></i></div><div class="trackerFoot"><span class="trackerStage">${x.stage}</span><span>${x.progress>=100?"Completed":"In progress"}</span></div></article>`).join("")}</div></div></section>`}
+function ai(){return `<section><div class="container"><div class="center"><span class="eyebrow">PROCUREX</span><h2 class="title">AI Startup Evaluation</h2><p class="subtitle">Interactive demo with backend persistence when the local server is running.</p></div><div class="aiGrid" style="margin-top:45px"><div class="card"><h2>Submit Your Innovation</h2>${["Startup / Product Name","Problem You Solve","Technology Used","Target Government Department","Expected Social Impact"].map((x,i)=>`<label style="display:block;margin-top:17px;font-weight:800;font-size:13px">${x}<input id="f${i}" style="display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dbe3ef;border-radius:11px" placeholder="Enter ${x.toLowerCase()}"></label>`).join("")}<button class="btn primary" style="width:100%;margin-top:22px" onclick="evaluate()">✦ Analyze with ProcureX</button></div><div id="result" class="dark" style="border-radius:25px;padding:30px;min-height:500px;display:grid;place-items:center;text-align:center"><div><div style="font-size:65px">🤖</div><h2>AI Evaluation Ready</h2><p style="color:#94a3b8">Enter startup information and run the demo evaluator.</p></div></div></div></div></section>`}
+function evaluate(){let name=document.getElementById("f0").value.trim();if(!name){alert("Please enter Startup / Product Name.");return}document.getElementById("result").innerHTML=`<div style="width:100%"><div style="font-size:40px">✓</div><h2>AI Evaluation Complete</h2><div class="scoreCircle" style="margin-top:25px"><div><b>91</b><small>/100</small></div></div><h3 style="color:#34d399">High Potential</h3>${bar("Innovation",91)}${bar("Gov. Relevance",95)}${bar("Scalability",88)}${bar("Social Impact",93)}${bar("Procurement Readiness",84)}<p style="margin-top:20px;color:#67e8f9">Recommended next step: Government Pilot Evaluation</p></div>`}
+function government(){return `<section><div class="container"><div class="center"><span class="eyebrow">GOVERNMENT</span><h2 class="title">AI Startup Recommendation</h2><p class="subtitle">Describe a department requirement and get a simulated frontend shortlist.</p></div><div class="card" style="margin-top:40px"><input id="req" placeholder="e.g. Need AI solution for rural water quality monitoring" style="width:100%;padding:15px;border:1px solid #dbe3ef;border-radius:12px"><button class="btn primary" style="margin-top:12px" onclick="recommend()">Find Startups</button><div id="matches" class="directory"></div></div></div></section>`}
+function recommend(){let q=document.getElementById("req").value.toLowerCase();let a=[...startups].sort((x,y)=>((y[5].toLowerCase().includes(q.split(" ")[0])?5:0)+y[2])-((x[5].toLowerCase().includes(q.split(" ")[0])?5:0)+x[2])).slice(0,3);document.getElementById("matches").innerHTML=a.map((s,i)=>`<div class="startup"><span class="score">${94-i*3}% Match</span><h3>${s[0]}</h3><div class="tag">${s[1]}</div><p>${s[5]}</p><button class="btn primary">View Solution</button></div>`).join("")}
+function about(){return `<section><div class="container center"><span class="eyebrow">ABOUT PROCUREX</span><h2 class="title">Building a startup-friendly government ecosystem.</h2><p class="subtitle" style="font-size:18px">ProcureX addresses the gap between innovative startup solutions and government procurement by creating a single intelligent platform for discovery, evaluation, pilot, procurement and scaling.</p><div class="cards">${feature("🛡️","","Transparent","Structured evaluation and procurement lifecycle.")}${feature("🤖","","AI Powered","Data-driven startup classification and recommendations.")}${feature("📈","","Scalable","Move successful innovations from pilot to large-scale deployment.")}</div></div></section>`}
+function dashboard(){return `<section><div class="container"><span class="eyebrow">PROCUREX PLATFORM</span><h2 class="title">Startup Dashboard</h2><p class="subtitle" style="margin:0">Frontend-only demo dashboard. Data is kept in the browser only while the page is open.</p><div class="cards">${feature("🤖","","AI Innovation Score","91/100")} ${feature("📄","","Applications","12")} ${feature("🎯","","Active Pilots","3")} ${feature("🏛️","","Gov. Interest","8")}</div><div class="card" style="margin-top:25px"><h2>Procurement Journey</h2><div class="flow">${["Startup Registered","AI Evaluation","Government Shortlist","Pilot Project","Procurement","Scale"].map((x,i)=>`<div><b style="color:#2563eb">${i<3?"✓":"○"}</b><h3>${x}</h3><p>${i<3?"Completed":"Pending"}</p></div>`).join("")}</div></div></div></section>`}
+function render(){let content=page==="home"?home():page==="how"?how():page==="startups"?directory():page==="tracker"?tracker():page==="government"?government():page==="ai"?ai():page==="about"?about():dashboard();document.getElementById("app").innerHTML=content+`<footer><div class="foot"><div><h2>✦ ProcureX</h2><p>Building a smarter, faster and startup-friendly public procurement ecosystem.</p></div><div><b>Platform</b><p>Startups<br>Government<br>AI Evaluation<br>Pilot Projects</p></div><div><b>Process</b><p>Identify<br>Evaluate<br>Pilot<br>Procure<br>Scale</p></div><div><b>Support</b><p>Help Center<br>Documentation<br>Contact<br>Privacy</p></div></div><div style="text-align:center;margin-top:35px;color:#64748b;font-size:11px">ProcureX • Smart India Hackathon Prototype • Frontend Demo</div></footer>`}
+render();
+</script>
+
+<script>
+(function(){
+ const intro=document.getElementById('cinematicIntro');
+ setTimeout(()=>intro&&intro.classList.add('hide'),1900);
+ const scene=document.getElementById('heroScene');
+ if(scene){document.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*-8;scene.style.transform=`rotateX(${y}deg) rotateY(${x}deg)`},{passive:true});}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+
+<script>
+/* =========================================================
+   PROCUREX — FRONTEND DEMO DATA LAYER
+   No backend/API/database required.
+   Data is stored only in this browser using localStorage.
+   ========================================================= */
+(function () {
+  const KEY = "procurex_demo_v1";
+
+  const starter = {
+    startups: [
+      {id: 1, name: "AquaSense AI", category: "Water Management", score: 91, status: "Pilot Ready"},
+      {id: 2, name: "AgriVision", category: "Agriculture", score: 88, status: "Shortlisted"},
+      {id: 3, name: "CivicShield", category: "Public Safety", score: 86, status: "Evaluation"}
+    ],
+    requirements: [
+      {id: 101, title: "Smart Water Leakage Detection", department: "Jal Shakti", category: "Water Management", status: "Open"},
+      {id: 102, title: "AI Crop Disease Detection", department: "Agriculture", category: "Agriculture", status: "Matching"}
+    ],
+    submissions: [
+      {id: 201, type: "Startup Solution", title: "AquaSense AI", owner: "Nitin", status: "AI Evaluated", score: 91},
+      {id: 202, type: "Government Requirement", title: "Smart Water Leakage Detection", owner: "Demo Department", status: "Matched", score: 94}
+    ],
+    matches: [
+      {id: 301, startup: "AquaSense AI", requirement: "Smart Water Leakage Detection", score: 94, status: "Strong Match"},
+      {id: 302, startup: "AgriVision", requirement: "AI Crop Disease Detection", score: 89, status: "Potential Match"}
+    ],
+    pilots: [
+      {id: 401, startup: "AquaSense AI", department: "Jal Shakti", progress: 72, status: "Active Pilot"}
+    ],
+    evaluations: [
+      {id: 501, startup: "AquaSense AI", innovation: 92, impact: 90, scalability: 88, readiness: 94, total: 91}
+    ]
+  };
+
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      return saved && saved.startups ? saved : structuredClone(starter);
+    } catch(e) {
+      return structuredClone(starter);
+    }
+  }
+
+  function save(db) {
+    localStorage.setItem(KEY, JSON.stringify(db));
+    window.dispatchEvent(new CustomEvent("procurex:data", {detail: db}));
+    fetch("/api/state", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(db)
+    }).catch(() => {});
+  }
+
+  async function syncFromBackend() {
+    const connection = document.getElementById("gspConnection");
+    try {
+      const response = await fetch("/api/state");
+      if (!response.ok) throw new Error("Backend returned " + response.status);
+      const db = await response.json();
+      localStorage.setItem(KEY, JSON.stringify(db));
+      window.dispatchEvent(new CustomEvent("procurex:data", {detail: db}));
+      if (connection) connection.textContent = "Backend connected";
+    } catch (e) {
+      if (connection) connection.textContent = "Offline mode";
+    }
+  }
+
+  window.ProcureXDemo = {
+    get: load,
+    save,
+    reset() {
+      save(structuredClone(starter));
+      location.reload();
+    },
+    addRequirement(title, department, category) {
+      const db = load();
+      const item = {
+        id: Date.now(), title, department, category,
+        status: "Open"
+      };
+      db.requirements.unshift(item);
+      db.submissions.unshift({
+        id: Date.now()+1, type: "Government Requirement",
+        title, owner: department, status: "Saved", score: 0
+      });
+      save(db);
+      return item;
+    },
+    addStartup(name, category, score) {
+      const db = load();
+      const item = {
+        id: Date.now(), name, category,
+        score: Number(score) || 0,
+        status: Number(score) >= 85 ? "Pilot Ready" : "Evaluation"
+      };
+      db.startups.unshift(item);
+      db.submissions.unshift({
+        id: Date.now()+1, type: "Startup Solution",
+        title: name, owner: "Nitin", status: "AI Evaluated",
+        score: item.score
+      });
+      save(db);
+      return item;
+    },
+    addPilot(startup, department) {
+      const db = load();
+      const item = {
+        id: Date.now(), startup, department,
+        progress: 10, status: "Active Pilot"
+      };
+      db.pilots.unshift(item);
+      save(db);
+      return item;
+    },
+    stats() {
+      const db = load();
+      return {
+        startups: db.startups.length,
+        requirements: db.requirements.length,
+        matches: db.matches.length,
+        pilots: db.pilots.length,
+        evaluations: db.evaluations.length,
+        submissions: db.submissions.length
+      };
+    }
+  };
+
+  /* Make demo data visible through a small floating "LIVE DEMO" panel. */
+  function panel() {
+    if (document.getElementById("demoDataPanel")) return;
+    const el = document.createElement("div");
+    el.id = "demoDataPanel";
+    el.innerHTML = `
+      <div class="gsp-head">
+        <span class="gsp-dot"></span>
+        <b>LIVE DEMO DATA</b>
+        <button id="gspClose">×</button>
+      </div>
+      <div class="gsp-body">
+        <div class="gsp-note"><span id="gspConnection">Checking backend...</span> • saved in this browser</div>
+        <div class="gsp-grid">
+          <div><strong id="gspStartups">0</strong><small>Startups</small></div>
+          <div><strong id="gspReq">0</strong><small>Requirements</small></div>
+          <div><strong id="gspMatch">0</strong><small>Matches</small></div>
+          <div><strong id="gspPilot">0</strong><small>Active Pilots</small></div>
+        </div>
+        <button id="gspAdd" class="gsp-action">+ Add Demo Requirement</button>
+        <button id="gspReset" class="gsp-reset">Reset demo data</button>
+      </div>`;
+    document.body.appendChild(el);
+    el.classList.add("closed");
+
+    const refresh = () => {
+      const s = ProcureXDemo.stats();
+      ["Startups","Req","Match","Pilot"].forEach((x,i)=>{
+        const ids = ["gspStartups","gspReq","gspMatch","gspPilot"];
+        const vals = [s.startups,s.requirements,s.matches,s.pilots];
+        document.getElementById(ids[i]).textContent = vals[i];
+      });
+    };
+    refresh();
+    window.addEventListener("procurex:data", () => {
+      refresh();
+      if (page === "tracker") render();
+    });
+    const toggleButton = document.getElementById("gspClose");
+    toggleButton.textContent = "⌁";
+    toggleButton.setAttribute("aria-label", "Expand live demo data");
+    toggleButton.onclick = () => {
+      const closed = el.classList.toggle("closed");
+      toggleButton.textContent = closed ? "⌁" : "×";
+      toggleButton.setAttribute("aria-label", closed ? "Expand live demo data" : "Collapse live demo data");
+    };
+    document.getElementById("gspReset").onclick = () => ProcureXDemo.reset();
+    document.getElementById("gspAdd").onclick = () => {
+      const n = ProcureXDemo.get().requirements.length + 1;
+      ProcureXDemo.addRequirement(
+        "Demo Smart City Requirement #" + n,
+        "Municipal Corporation",
+        "Smart Governance"
+      );
+    };
+  }
+
+  function boot() {
+    if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(starter));
+    panel();
+    syncFromBackend();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+
+<style>
+/* Cinematic live-data HUD */
+#demoDataPanel{
+  position:fixed;right:22px;bottom:22px;z-index:99999;width:285px;
+  color:#eaf6ff;background:rgba(5,10,24,.82);backdrop-filter:blur(18px);
+  border:1px solid rgba(90,210,255,.28);border-radius:18px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45),0 0 35px rgba(0,170,255,.12);
+  font-family:Inter,system-ui,sans-serif;overflow:hidden;
+}
+#demoDataPanel.closed{width:54px;height:54px;border-radius:50%}
+#demoDataPanel.closed .gsp-body,#demoDataPanel.closed .gsp-head b,#demoDataPanel.closed .gsp-dot{display:none}
+#demoDataPanel.closed .gsp-head{height:54px;justify-content:center}
+#demoDataPanel.closed #gspClose{margin:0;color:#67e8f9;font-size:25px}
+.gsp-head{height:48px;padding:0 13px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(255,255,255,.08)}
+.gsp-head b{font-size:11px;letter-spacing:1.5px}
+.gsp-dot{width:8px;height:8px;border-radius:50%;background:#35ff9a;box-shadow:0 0 13px #35ff9a;animation:gspPulse 1.4s infinite}
+#gspClose{margin-left:auto;border:0;background:transparent;color:#9fb2c9;font-size:22px;cursor:pointer}
+.gsp-body{padding:13px}
+.gsp-note{font-size:10px;color:#89a4bc;margin-bottom:10px}
+.gsp-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.gsp-grid>div{padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(255,255,255,.035)}
+.gsp-grid strong{display:block;font-size:20px}
+.gsp-grid small{color:#8ca3b8;font-size:10px}
+.gsp-action,.gsp-reset{width:100%;border-radius:10px;padding:9px;margin-top:10px;cursor:pointer;font-weight:700}
+.gsp-action{border:1px solid rgba(77,209,255,.35);background:linear-gradient(135deg,#087bff,#12c7ff);color:white}
+.gsp-reset{border:1px solid rgba(255,255,255,.1);background:transparent;color:#93a7ba;font-size:11px}
+@keyframes gspPulse{50%{opacity:.35;transform:scale(.7)}}
+@media(max-width:600px){#demoDataPanel{right:10px;bottom:10px;width:255px}}
+</style>
+
+</body>
+</html>
