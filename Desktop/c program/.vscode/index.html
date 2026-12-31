@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { overflow: hidden; background: radial-gradient(ellipse at bottom, #24103d, #070614 55%, #000); height: 100vh; height: 100dvh; touch-action: none; }
+  canvas { display: block; }
+  #caption {
+    position: fixed; bottom: 12%; width: 100%; padding: 0 20px;
+    text-align: center; color: #fff; pointer-events: none;
+    font: clamp(2rem, 7vw, 3.5rem) 'Great Vibes', cursive;
+    text-shadow: 0 0 20px #ff5fa2;
+    opacity: 0; transition: opacity 1s;
+  }
+  #start {
+    position: fixed; left: 50%; bottom: 20%; transform: translateX(-50%);
+    padding: 16px 36px; border-radius: 50px; border: 1px solid #ffd98a;
+    background: #0008; color: #ffd98a; font-size: 1.1rem; white-space: nowrap;
+    cursor: pointer; box-shadow: 0 0 25px #ffd98a66;
+  }
+</style>
+</head>
+<body>
+<div id="caption"></div>
+<button id="start">Tap to open your surprise 💌</button>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+// ✏️ CHANGE THESE
+const HER_NAME = "My Love";
+
+const now = new Date();
+const YEAR = String(now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1);
+const COUNT = 7000;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+
+let distance = 90;
+function resize() {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  distance = Math.max(90, 90 / camera.aspect);
+}
+addEventListener('resize', resize);
+resize();
+
+// Soft glowing dot
+const dot = document.createElement('canvas');
+dot.width = dot.height = 64;
+const d = dot.getContext('2d');
+const g = d.createRadialGradient(32, 32, 0, 32, 32, 32);
+g.addColorStop(0, '#fff');
+g.addColorStop(0.3, '#fffc');
+g.addColorStop(1, '#fff0');
+d.fillStyle = g;
+d.fillRect(0, 0, 64, 64);
+const texture = new THREE.CanvasTexture(dot);
+
+function makePoints(positions, color, size) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const mat = new THREE.PointsMaterial({
+    color, size, map: texture, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+  return points;
+}
+
+const rand = n => (Math.random() - 0.5) * n;
+const fill = fn => {
+  const a = new Float32Array(COUNT * 3);
+  for (let i = 0; i < COUNT; i++) a.set(fn(i), i * 3);
+  return a;
+};
+
+// Shapes
+const galaxy = () => fill(i => {
+  const r = Math.random() * 55;
+  const a = r * 0.12 + (i % 4) * Math.PI / 2 + rand(0.6);
+  return [Math.cos(a) * r, rand(8), Math.sin(a) * r];
+});
+
+const heart = () => fill(() => {
+  const t = Math.random() * Math.PI * 2;
+  const s = Math.cbrt(Math.random()) * 1.7;
+  return [
+    16 * Math.sin(t) ** 3 * s,
+    (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * s + 4,
+    rand(14 * (1.8 - s))
+  ];
+});
+
+function words(text) {
+  const c = document.createElement('canvas');
+  c.width = 1000; c.height = 300;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.font = "200px 'Great Vibes', cursive";
+  const size = Math.min(200, 200 * 940 / x.measureText(text).width);
+  x.font = `${size}px 'Great Vibes', cursive`;
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillStyle = '#fff';
+  x.fillText(text, 500, 150);
+  const data = x.getImageData(0, 0, 1000, 300).data;
+  const found = [];
+  for (let py = 0; py < 300; py += 2)
+    for (let px = 0; px < 1000; px += 2)
+      if (data[(py * 1000 + px) * 4 + 3] > 128) found.push([(px - 500) / 10, (150 - py) / 10]);
+  return fill(() => {
+    const p = found[Math.floor(Math.random() * found.length)];
+    return [p[0] + rand(0.25), p[1] + rand(0.25), rand(3)];
+  });
+}
+
+// Main particles and background stars
+let target = galaxy();
+const main = makePoints(galaxy(), '#ff8fc4', 0.9);
+const starData = new Float32Array(3000 * 3).map(() => rand(600));
+const stars = makePoints(starData, '#ffffff', 1.2);
+
+// Fireworks
+let fireworks = [];
+function firework() {
+  const origin = [rand(100), rand(60) + 10, rand(60) - 20];
+  const pos = new Float32Array(300 * 3);
+  const vel = [];
+  for (let i = 0; i < 300; i++) {
+    pos.set(origin, i * 3);
+    vel.push(new THREE.Vector3().randomDirection().multiplyScalar(0.3 + Math.random() * 0.4));
+  }
+  const color = new THREE.Color().setHSL(Math.random(), 1, 0.65);
+  fireworks.push({ points: makePoints(pos, color, 1.3), vel });
+}
+
+// Pointer moves the camera
+let mx = 0, my = 0;
+addEventListener('pointermove', e => {
+  mx = e.clientX / innerWidth - 0.5;
+  my = e.clientY / innerHeight - 0.5;
+});
+
+let spinning = true;
+renderer.setAnimationLoop(time => {
+  const p = main.geometry.attributes.position;
+  for (let i = 0; i < p.array.length; i++) p.array[i] += (target[i] - p.array[i]) * 0.035;
+  p.needsUpdate = true;
+
+  main.rotation.y = spinning ? main.rotation.y + 0.003 : Math.sin(time / 1500) * 0.2;
+  stars.rotation.y = time * 0.00002;
+
+  fireworks = fireworks.filter(f => {
+    const a = f.points.geometry.attributes.position;
+    f.vel.forEach((v, i) => {
+      v.multiplyScalar(0.975);
+      v.y -= 0.006;
+      a.array[i*3] += v.x;
+      a.array[i*3+1] += v.y;
+      a.array[i*3+2] += v.z;
+    });
+    a.needsUpdate = true;
+    f.points.material.opacity -= 0.009;
+    if (f.points.material.opacity > 0) return true;
+    scene.remove(f.points);
+    f.points.geometry.dispose();
+    f.points.material.dispose();
+    return false;
+  });
+
+  camera.position.x += (mx * 40 - camera.position.x) * 0.03;
+  camera.position.y += ((spinning ? 30 : 0) - my * 25 - camera.position.y) * 0.03;
+  camera.position.z += (distance - camera.position.z) * 0.03;
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+});
+
+// Story
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const caption = document.getElementById('caption');
+
+async function scene3d(shape, text, color, time = 5000) {
+  caption.style.opacity = 0;
+  target = shape;
+  main.material.color.set(color);
+  await wait(1000);
+  caption.textContent = text;
+  caption.style.opacity = 1;
+  await wait(time);
+}
+
+document.getElementById('start').onclick = async e => {
+  e.target.remove();
+  await document.fonts.load("200px 'Great Vibes'").catch(() => {});
+  spinning = false;
+  await scene3d(words("Hey you..."), "close your eyes... okay, open them", '#9fd4ff');
+  await scene3d(words(HER_NAME), "my favourite person in the universe", '#ff9ecb');
+  await scene3d(heart(), "you have my whole heart", '#ff2f6d', 6000);
+  await scene3d(words("I Love You"), "today, tomorrow, always", '#ff6fa8');
+  setInterval(() => { if (!document.hidden) firework(); }, 600);
+  await scene3d(words("Happy New Year"), "another year of us ✨", '#ffd36b', 6000);
+  await scene3d(words(YEAR), "I can't wait to spend it with you", '#ffd36b', 6000);
+  await scene3d(heart(), `Happy New Year, ${HER_NAME} ❤️`, '#ff2f6d', 0);
+};
+</script>
+</body>
+</html>
