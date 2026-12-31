@@ -1,9 +1,0 @@
-{
-  "name": "procurex-demo",
-  "version": "1.0.0",
-  "private": true,
-  "description": "ProcureX frontend demo with a local persistence API",
-  "scripts": {
-    "start": "node server.js"
-  }
-}
